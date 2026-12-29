@@ -8,7 +8,7 @@ const DAY = { Mo: 'Monday', Tu: 'Tuesday', We: 'Wednesday', Th: 'Thursday', Fr: 
 /** Per-page title, description, canonical, Open Graph and optional JSON-LD. */
 export default function Seo({ title, description, image, type = 'website', jsonLd, noindex = false }) {
   const { pathname } = useLocation();
-  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Lawn Care in Jamaica, Queens`;
+  const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Lawn Care in Sandusky, Ohio`;
   const url = absoluteUrl(pathname);
   const ogImage = image || `${SITE_URL}/og-image.png`;
   return (
@@ -56,9 +56,8 @@ export function LocalBusinessSchema() {
       postalCode: a.postal,
       addressCountry: a.country,
     },
-    geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
     hasMap: site.mapsUrl,
-    areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
+    areaServed: site.areaServed.map((name) => ({ '@type': 'City', name })),
     openingHoursSpecification: site.hours
       .filter((h) => h.open)
       .map((h) => ({

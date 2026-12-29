@@ -3,44 +3,45 @@
 @tailwind utilities;
 
 /*
- * Tindal design language
- *  - Shapes: sharp, with one 45° chamfer (the "blade cut") on the top-right corner.
- *  - Motif: the cut line, paired diagonal stripes like a freshly striped lawn.
- *    It shows up in eyebrows, list markers, dividers, photo corners, the loader and the 404.
+ * NancyKJ design language: "the lawn almanac"
+ *  - Shapes: ticket-cut. Cards, buttons and photos carry a semicircle notch on
+ *    each side, like a seed-packet tag or a garden-show ticket.
+ *  - Motif: the spray. Three dotted arcs fanning out from one point, the way a
+ *    sprinkler throws water. It marks eyebrows, list items, the loader, the
+ *    page transition, the season wheel and the 404.
  */
 
 @layer base {
   :root {
-    --focus: theme('colors.fern');
-    --cut: 14px;
+    --focus: theme('colors.bay');
+    --notch: 9px;
   }
   html {
     -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 8rem;
   }
   body {
-    @apply bg-fog font-sans text-[1.0625rem] leading-relaxed text-loam antialiased;
+    @apply bg-butter font-sans text-[1.0625rem] leading-relaxed text-bay antialiased;
     text-rendering: optimizeLegibility;
   }
   h1,
   h2,
   h3,
   h4 {
-    @apply font-display font-bold text-balance;
-    font-optical-sizing: auto;
+    @apply font-display font-normal text-balance;
   }
   p {
     text-wrap: pretty;
   }
   ::selection {
-    @apply bg-fern text-fog;
+    @apply bg-dandelion text-bay;
   }
   :focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
   .on-dark {
-    --focus: theme('colors.sprout');
+    --focus: theme('colors.dandelion');
   }
   img {
     @apply max-w-full;
@@ -52,27 +53,56 @@
     @apply mx-auto w-full max-w-frame px-5 sm:px-8 lg:px-10;
   }
   .on-dark {
-    @apply bg-loam text-fog;
+    @apply bg-bay text-butter;
   }
 
-  /* ── Chamfered surfaces. Drawn with a gradient (not clip-path) so focus rings and shadows still show. ── */
-  .chamfer {
-    background: linear-gradient(225deg, transparent var(--cut), var(--c, theme('colors.paper')) calc(var(--cut) + 0.5px));
+  /* ── Ticket cut. A mask, so the notch shows whatever sits behind. Focus rings
+        on ticket elements are drawn inside the shape so the mask cannot hide them. ── */
+  .ticket {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat;
   }
-  /* Photos are clipped: the cut corner is a real cut. */
-  .clip-cut {
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  /* Top-and-bottom notches, for tall photo cards. */
+  .ticket-v {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   }
-  .clip-cut-lg {
-    --cut: 44px;
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  .ticket:focus-visible,
+  .ticket-v:focus-visible,
+  .ticket:focus-within:has(:focus-visible) {
+    outline-offset: -6px;
+  }
+  /* The perforation line inside a ticket. */
+  .perf {
+    background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
+    background-size: 9px 9px;
+    background-repeat: repeat-x;
+    background-position: left center;
+    @apply h-[9px] w-full opacity-40;
+  }
+  .perf-y {
+    background-image: radial-gradient(circle, currentColor 1.4px, transparent 1.6px);
+    background-size: 9px 9px;
+    background-repeat: repeat-y;
+    @apply h-full w-[9px] opacity-40;
   }
 
-  /* ── Buttons ── */
+  /* ── Buttons: ticket-cut tags ── */
   .btn {
-    --cut: 10px;
-    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 px-6 py-3 font-display text-[1rem] font-semibold leading-tight tracking-[-0.01em] transition duration-200 ease-out;
-    background: linear-gradient(225deg, transparent var(--cut), var(--c) calc(var(--cut) + 0.5px));
+    --notch: 7px;
+    @apply ticket relative inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-[6px] px-7 py-3 font-sans text-[1rem] font-bold leading-tight tracking-[0.005em] transition-[background-color,color,transform] duration-200 ease-out;
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--ring, theme('colors.bay'));
+    outline-offset: -6px;
   }
   .btn svg {
     @apply h-[1.1em] w-[1.1em] shrink-0 transition-transform duration-200;
@@ -84,194 +114,183 @@
     transform: translateY(1px);
   }
   .btn-primary {
-    --c: theme('colors.fern');
-    @apply btn text-fog;
+    @apply btn bg-dandelion text-bay hover:bg-dandelion-deep;
   }
-  .btn-primary:hover {
-    --c: theme('colors.fern-deep');
+  .btn-bay {
+    --ring: theme('colors.dandelion');
+    @apply btn bg-bay text-butter hover:bg-clover;
   }
-  /* On black or green sections the primary button flips to light. */
-  .on-dark .btn-primary {
-    --c: theme('colors.fog');
-    @apply text-loam;
+  .btn-cream {
+    @apply btn bg-cream text-bay hover:bg-white;
   }
-  .on-dark .btn-primary:hover {
-    --c: theme('colors.sprout');
+  .btn-clover {
+    --ring: theme('colors.dandelion');
+    @apply btn bg-clover text-butter hover:bg-bay;
   }
-  .btn-dark {
-    --c: theme('colors.loam');
-    @apply btn text-fog;
+  .btn-ghost {
+    @apply relative inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border-2 border-current px-6 py-3 font-sans text-[1rem] font-bold leading-tight transition-colors duration-200;
   }
-  .btn-dark:hover {
-    --c: theme('colors.fern');
-  }
-  .btn-fern {
-    --c: theme('colors.fern');
-    @apply btn text-fog;
-  }
-  .btn-fern:hover {
-    --c: theme('colors.fern-deep');
-  }
-  .btn-light {
-    --c: theme('colors.fog');
-    @apply btn text-loam;
-  }
-  .btn-light:hover {
-    --c: #ffffff;
-  }
-  .btn-line {
-    @apply relative inline-flex min-h-[50px] items-center justify-center gap-2.5 border-b-2 border-current px-1 py-3 font-display text-[1rem] font-semibold leading-tight transition-colors duration-200;
-  }
-  .btn-line svg {
-    @apply h-[1.1em] w-[1.1em] transition-transform duration-200;
-  }
-  .btn-line:hover svg {
-    transform: translateX(3px);
+  .btn-ghost svg {
+    @apply h-[1.1em] w-[1.1em];
   }
 
   /* ── Labels ── */
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-sans text-[0.78rem] font-semibold uppercase tracking-label;
+    @apply inline-flex items-center gap-2.5 font-sans text-[0.78rem] font-bold uppercase tracking-tag;
   }
   .eyebrow::before {
     content: '';
-    @apply inline-block h-3.5 w-[18px] shrink-0;
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
-  }
-  .on-dark .eyebrow::before,
-  .on-dark .cut-list > li::before {
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.sprout') 22% 44%, transparent 44% 58%, theme('colors.sprout') 58% 80%, transparent 80%);
+    @apply inline-block h-[18px] w-[18px] shrink-0;
+    background: var(--spray-svg) center / contain no-repeat;
   }
   .num {
-    @apply font-display font-bold tabular-nums tracking-tight;
+    @apply font-display tabular-nums;
+  }
+  /* A stamped label, like a price tag on a seed packet. */
+  .stamp {
+    --notch: 5px;
+    @apply ticket inline-flex items-center gap-1.5 rounded-[4px] px-3 py-1 text-[0.76rem] font-bold uppercase tracking-[0.12em];
   }
 
-  /* ── The cut-line motif as a surface pattern ── */
-  .stripes {
-    background-color: theme('colors.fern');
-    background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0 28px, transparent 28px 56px);
+  /* ── The spray motif as CSS ── */
+  :root {
+    --spray-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23A8462A'%3E%3Ccircle cx='3' cy='21' r='2.6'/%3E%3Ccircle cx='9.6' cy='20' r='1.5'/%3E%3Ccircle cx='8.6' cy='15.4' r='1.5'/%3E%3Ccircle cx='4' cy='14.4' r='1.5'/%3E%3Ccircle cx='15.8' cy='19.2' r='1.5'/%3E%3Ccircle cx='14.4' cy='12.2' r='1.5'/%3E%3Ccircle cx='10.5' cy='8.6' r='1.5'/%3E%3Ccircle cx='4.8' cy='7.8' r='1.5'/%3E%3Ccircle cx='21.8' cy='18.4' r='1.5'/%3E%3Ccircle cx='20.4' cy='9.4' r='1.5'/%3E%3Ccircle cx='15.8' cy='4.6' r='1.5'/%3E%3Ccircle cx='9.4' cy='2.4' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .stripes-loam {
-    background-color: theme('colors.loam');
-    background-image: repeating-linear-gradient(115deg, rgba(236, 238, 229, 0.045) 0 28px, transparent 28px 56px);
+  .on-dark {
+    --spray-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23F3B61F'%3E%3Ccircle cx='3' cy='21' r='2.6'/%3E%3Ccircle cx='9.6' cy='20' r='1.5'/%3E%3Ccircle cx='8.6' cy='15.4' r='1.5'/%3E%3Ccircle cx='4' cy='14.4' r='1.5'/%3E%3Ccircle cx='15.8' cy='19.2' r='1.5'/%3E%3Ccircle cx='14.4' cy='12.2' r='1.5'/%3E%3Ccircle cx='10.5' cy='8.6' r='1.5'/%3E%3Ccircle cx='4.8' cy='7.8' r='1.5'/%3E%3Ccircle cx='21.8' cy='18.4' r='1.5'/%3E%3Ccircle cx='20.4' cy='9.4' r='1.5'/%3E%3Ccircle cx='15.8' cy='4.6' r='1.5'/%3E%3Ccircle cx='9.4' cy='2.4' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .stripes-light {
-    background-color: theme('colors.paper');
-    background-image: repeating-linear-gradient(115deg, rgba(28, 27, 23, 0.05) 0 28px, transparent 28px 56px);
+  /* Dotted water-arc texture for panels. */
+  .rings {
+    background-image: repeating-radial-gradient(circle at 0 100%, transparent 0 34px, rgba(20, 49, 58, 0.07) 34px 36px);
   }
-  .cut-rule {
-    @apply h-2.5 w-full;
-    background-image: repeating-linear-gradient(115deg, theme('colors.loam') 0 2px, transparent 2px 9px);
-    opacity: 0.22;
+  .rings-light {
+    background-image: repeating-radial-gradient(circle at 100% 0, transparent 0 34px, rgba(251, 245, 228, 0.06) 34px 36px);
   }
-  .on-dark .cut-rule,
-  .cut-rule-light {
-    background-image: repeating-linear-gradient(115deg, theme('colors.fog') 0 2px, transparent 2px 9px);
-    opacity: 0.2;
+  .dots {
+    background-image: radial-gradient(rgba(20, 49, 58, 0.13) 1.2px, transparent 1.4px);
+    background-size: 18px 18px;
   }
 
-  /* List marker: two short blade cuts. */
-  .cut-list > li {
-    @apply relative pl-8;
+  /* List marker: a single droplet. */
+  .drop-list > li {
+    @apply relative pl-7;
   }
-  .cut-list > li::before {
+  .drop-list > li::before {
     content: '';
-    @apply absolute left-0 top-[0.5em] h-3 w-[16px];
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
+    @apply absolute left-0.5 top-[0.55em] h-[11px] w-[11px] rotate-45 bg-clay;
+    border-radius: 0 50% 50% 50%;
+  }
+  .on-dark .drop-list > li::before {
+    @apply bg-dandelion;
   }
 
   /* ── Forms ── */
   .label {
-    @apply mb-1.5 block font-display text-[0.98rem] font-semibold;
+    @apply mb-1.5 block text-[0.98rem] font-bold;
   }
   .input {
-    @apply block min-h-[50px] w-full border-0 border-b-2 border-loam/35 bg-paper px-4 py-3 text-[1rem] text-loam placeholder:text-muted/80 transition-colors;
+    @apply block min-h-[52px] w-full rounded-[10px] border-2 border-line bg-cream px-4 py-3 text-[1rem] text-bay placeholder:text-muted/80 transition-colors;
   }
   .input:hover {
-    @apply border-loam/60;
+    @apply border-bay/40;
   }
   .input:focus {
-    @apply border-fern bg-white;
-    outline: 3px solid var(--focus);
-    outline-offset: 0;
+    @apply border-bay bg-white;
+    outline: 3px solid theme('colors.dandelion');
+    outline-offset: 1px;
   }
   .input[aria-invalid='true'] {
     @apply border-alert;
   }
   .on-dark .input {
-    @apply border-fog/35 bg-loam-2 text-fog placeholder:text-haze/80;
+    @apply border-line-dark bg-bay-2 text-butter placeholder:text-mist/80;
   }
   .on-dark .input:focus {
-    @apply border-sprout bg-loam-2;
+    @apply border-dandelion bg-bay-2;
   }
   .on-dark .input[aria-invalid='true'] {
     @apply border-alert-soft;
   }
   .error-text {
-    @apply mt-1.5 flex items-start gap-1.5 text-[0.92rem] font-medium text-alert;
+    @apply mt-1.5 flex items-start gap-1.5 text-[0.92rem] font-semibold text-alert;
   }
   .on-dark .error-text {
     @apply text-alert-soft;
   }
 
-  /* Option tiles in the quote wizard: native inputs, styled labels. */
-  .tile {
-    --cut: 12px;
-    @apply relative flex h-full cursor-pointer gap-3 border border-rule bg-paper p-4 transition-colors duration-150;
+  /* Option chips in the quote planner: native inputs, styled labels. */
+  .chip {
+    @apply relative flex h-full cursor-pointer items-start gap-3 rounded-[12px] border-2 border-line bg-cream p-4 transition-colors duration-150;
   }
-  .tile:hover {
-    @apply border-loam/50;
+  .chip:hover {
+    @apply border-bay/40;
   }
-  .tile:has(input:checked) {
-    @apply border-loam bg-white;
-    box-shadow: inset 0 0 0 1px theme('colors.loam');
+  .chip:has(input:checked) {
+    @apply border-bay bg-meadow;
   }
-  .tile:has(input:checked)::after {
-    content: '';
-    @apply absolute right-0 top-0 h-5 w-5;
-    background: linear-gradient(225deg, theme('colors.fern') 50%, transparent 50%);
-  }
-  .tile:has(input:focus-visible) {
-    outline: 3px solid var(--focus);
+  .chip:has(input:focus-visible) {
+    outline: 3px solid theme('colors.dandelion');
     outline-offset: 2px;
   }
+  .chip-box {
+    @apply mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-bay/50 bg-white transition-colors;
+  }
+  .chip:has(input:checked) .chip-box {
+    @apply border-bay bg-bay text-dandelion;
+  }
+  .chip-box.square {
+    @apply rounded-[5px];
+  }
 
-  /* ── Long-form text (journal posts, service detail) ── */
-  .prose-tindal {
+  /* ── Long-form text (almanac posts, service detail) ── */
+  .prose-nkj {
     @apply max-w-prose text-[1.09rem] leading-[1.75];
   }
-  .prose-tindal > * + * {
+  .prose-nkj > * + * {
     @apply mt-5;
   }
-  .prose-tindal h2 {
-    @apply mt-12 font-display text-[1.75rem] leading-tight tracking-[-0.02em];
+  .prose-nkj h2 {
+    @apply mt-12 font-display text-[1.8rem] leading-tight;
   }
-  .prose-tindal h3 {
-    @apply mt-8 font-display text-[1.3rem] leading-snug;
+  .prose-nkj h3 {
+    @apply mt-8 text-[1.25rem] font-sans font-bold leading-snug;
   }
-  .prose-tindal a {
-    @apply font-semibold text-fern underline decoration-2 underline-offset-4 hover:decoration-loam;
+  .prose-nkj a {
+    @apply font-semibold text-clover underline decoration-2 underline-offset-4 hover:text-bay;
   }
-  .prose-tindal ul > li {
-    @apply relative mt-2.5 pl-8;
+  .prose-nkj ul > li {
+    @apply relative mt-2.5 pl-7;
   }
-  .prose-tindal ul > li::before {
+  .prose-nkj ul > li::before {
     content: '';
-    @apply absolute left-0 top-[0.55em] h-3 w-[16px];
-    background: linear-gradient(115deg, transparent 0 22%, theme('colors.fern') 22% 44%, transparent 44% 58%, theme('colors.fern') 58% 80%, transparent 80%);
+    @apply absolute left-0.5 top-[0.6em] h-[11px] w-[11px] rotate-45 bg-clay;
+    border-radius: 0 50% 50% 50%;
   }
-  .prose-tindal ol {
-    @apply list-decimal space-y-2.5 pl-6 marker:font-display marker:font-bold;
+  .prose-nkj ol {
+    @apply list-decimal space-y-2.5 pl-6 marker:font-display marker:text-clay;
   }
-  .prose-tindal strong {
-    @apply font-semibold;
+  .prose-nkj strong {
+    @apply font-bold;
   }
 
-  /* ── Loader: three blade cuts mowing across ── */
+  /* ── Loader: the spray, arc by arc ── */
   .loader {
-    @apply block h-3 w-24;
-    background-image: repeating-linear-gradient(115deg, theme('colors.fern') 0 6px, transparent 6px 14px);
-    animation: mow 0.9s linear infinite;
+    @apply relative block h-12 w-12;
+  }
+  .loader > i {
+    @apply absolute bottom-0 left-0 rounded-tr-full border-r-[3px] border-t-[3px] border-dotted border-clay;
+    animation: pulse3 1.2s ease-in-out infinite;
+  }
+  .loader > i:nth-child(1) {
+    @apply h-4 w-4;
+  }
+  .loader > i:nth-child(2) {
+    @apply h-8 w-8;
+    animation-delay: 0.15s;
+  }
+  .loader > i:nth-child(3) {
+    @apply h-12 w-12;
+    animation-delay: 0.3s;
   }
 }
 
@@ -287,13 +306,23 @@
   }
 }
 
+@keyframes pulse3 {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 /* Scroll reveal. Hidden only when JS is running; always visible without it. */
 .js .reveal {
   opacity: 0;
-  transform: translateY(26px);
+  transform: translateY(22px);
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
   transition-delay: var(--d, 0ms);
 }
 .js .reveal.is-in {
@@ -301,26 +330,10 @@
   transform: none;
 }
 
-/* Hero photo: a slow push-in once loaded. */
-@keyframes settle {
-  from {
-    transform: scale(1.08);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-.settle {
-  animation: settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes mow {
-  from {
-    background-position: 0 0;
-  }
-  to {
-    background-position: 28px 0;
-  }
+/* Page transition: a spray of rings blooms from the top-left corner. */
+.spray-burst {
+  background: repeating-radial-gradient(circle at 0 0, theme('colors.dandelion') 0 3px, transparent 3px 26px);
+  transform-origin: 0 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -335,5 +348,8 @@
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+  .spray-burst {
+    display: none;
   }
 }

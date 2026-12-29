@@ -1,5 +1,5 @@
 /**
- * Tindal Holdings LLC: single source of truth.
+ * NancyKJ LLC: single source of truth.
  * Business details, brand colours, fonts, navigation and form settings live
  * here. tailwind.config.js and vite.config.js import this file too, so a
  * change here flows through the whole site (plus sitemap and JSON-LD) on the
@@ -7,93 +7,96 @@
  */
 
 export const site = {
-  name: 'Tindal Holdings LLC',
-  shortName: 'Tindal',
-  legalName: 'Tindal Holdings LLC',
+  name: 'NancyKJ LLC',
+  shortName: 'NancyKJ',
+  legalName: 'NancyKJ LLC',
   industry: 'Lawn care',
-  tagline: 'Lawn care for Jamaica and southeast Queens',
-  promise: 'Tight edges, clean lines and a yard that looks cared for every week of the season.',
+  tagline: 'Lawn care for Sandusky, Ohio',
+  promise: 'A lawn kept on the calendar it actually grows on: cut at the right height, fed by the season, and left tidy every visit.',
   description:
-    'Tindal Holdings LLC is a lawn care company in Jamaica, Queens: mowing and edging, hedge and shrub care, spring and fall cleanups, aeration and overseeding, beds and mulch, and sod and lawn repair for front yards, backyards and small properties across southeast Queens.',
+    'NancyKJ LLC is a lawn care company in Sandusky, Ohio: mowing and trimming, spring and fall leaf cleanups, core aeration and overseeding, shrub shaping, mulch and bed care, and dethatching and patch repair for homes near Lake Erie.',
 
-  phone: '+1 (347) 777-3497',
-  phoneDisplay: '(347) 777-3497',
-  phoneHref: 'tel:+13477773497',
-  smsHref: 'sms:+13477773497',
+  phone: '+1-419-357-7521',
+  phoneDisplay: '(419) 357-7521',
+  phoneHref: 'tel:+14193577521',
+  smsHref: 'sms:+14193577521',
 
-  email: 'htindalllc@gmail.com',
+  email: 'savedbygrace19691969@gmail.com',
   get emailHref() {
     return `mailto:${this.email}`;
   },
 
   address: {
-    street: '12021 178th Pl',
-    city: 'Jamaica',
-    region: 'NY',
-    postal: '11434',
+    street: '2803 Peterson Ln',
+    city: 'Sandusky',
+    region: 'OH',
+    postal: '44870',
     country: 'US',
-    borough: 'Queens',
+    county: 'Erie County',
   },
-  // Approximate position of 178th Pl, Jamaica 11434. Used for JSON-LD only.
-  geo: { lat: 40.6858, lng: -73.7688 },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=12021+178th+Pl+Jamaica+NY+11434',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=2803+Peterson+Ln+Sandusky+OH+44870',
   timeZone: 'America/New_York',
-  areaServed: ['Jamaica, Queens, NY', 'Southeast Queens, NY'],
+  areaServed: ['Sandusky, OH'],
 
   /** Office and phone hours. */
   hours: [
-    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '07:00', close: '18:00', value: '7:00 am – 6:00 pm' },
-    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '08:00', close: '14:00', value: '8:00 am – 2:00 pm' },
+    { label: 'Monday – Friday', short: 'Mon–Fri', days: ['Mo', 'Tu', 'We', 'Th', 'Fr'], open: '08:00', close: '18:00', value: '8:00 am – 6:00 pm' },
+    { label: 'Saturday', short: 'Sat', days: ['Sa'], open: '09:00', close: '13:00', value: '9:00 am – 1:00 pm' },
     { label: 'Sunday', short: 'Sun', days: ['Su'], open: null, close: null, value: 'Closed' },
   ],
 
   announcement: {
-    id: 'tindal-season-v1',
-    text: 'Weekly and every-other-week mowing routes are filling for the season.',
-    linkLabel: 'Reserve a spot',
+    id: 'nkj-almanac-v1',
+    text: 'Fall is the season for aeration and overseeding. Get on the calendar before the ground cools.',
+    linkLabel: 'Plan my lawn year',
     href: '/quote',
   },
 
-  /** Brand palette. Tailwind utilities use these names (bg-fog, text-fern…). */
+  /**
+   * Brand palette: five colours, one bold accent (dandelion).
+   * Tailwind utilities use these names (bg-butter, text-bay, bg-dandelion…).
+   */
   colors: {
-    loam: '#1C1B17', // ink: text and dark sections
-    fog: '#ECEEE5', // canvas: page background
-    fern: '#23483A', // the accent: buttons, links, the cut-line motif, feature panels
+    bay: '#14313A', // ink: text and dark sections (Lake Erie deep water)
+    butter: '#FBF5E4', // canvas: page background
+    clover: '#2F5D3A', // grass green: secondary marks, links on light
+    clay: '#A8462A', // warm earth: small highlights, numbers, tags
+    dandelion: '#F3B61F', // THE accent: primary buttons, the spray motif
   },
 
   fonts: {
-    display: 'Bricolage Grotesque',
-    body: 'Instrument Sans',
+    display: 'Young Serif',
+    body: 'Figtree',
     googleHref:
-      'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400..600&display=swap',
+      'https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..600&family=Young+Serif&display=swap',
   },
 
-  /** Primary navigation (desktop pill and mobile overlay). */
+  /** Primary navigation. The header splits it either side of the centred logo. */
   nav: [
     { label: 'Services', href: '/services' },
     { label: 'Pricing', href: '/pricing' },
     { label: 'Gallery', href: '/gallery' },
     { label: 'About', href: '/about' },
     { label: 'FAQ', href: '/faq' },
-    { label: 'Journal', href: '/blog' },
+    { label: 'Almanac', href: '/blog' },
     { label: 'Contact', href: '/contact' },
   ],
 
   footerNav: [
     {
-      heading: 'Lawn care',
+      heading: 'The work',
       links: [
         { label: 'All services', href: '/services' },
-        { label: 'Pricing', href: '/pricing' },
-        { label: 'Get a quote', href: '/quote' },
+        { label: 'How pricing works', href: '/pricing' },
+        { label: 'Plan a lawn year', href: '/quote' },
       ],
     },
     {
-      heading: 'Company',
+      heading: 'NancyKJ',
       links: [
-        { label: 'About Tindal', href: '/about' },
+        { label: 'About', href: '/about' },
         { label: 'Gallery', href: '/gallery' },
-        { label: 'Journal', href: '/blog' },
+        { label: 'Lawn almanac', href: '/blog' },
       ],
     },
     {
@@ -107,11 +110,11 @@ export const site = {
 
   formSettings: {
     /** How long the placeholder submit function "sends" for, in ms. */
-    simulatedDelayMs: 1200,
-    minMessageLength: 15,
-    referencePrefix: 'TDL',
-    replyPromise: 'Messages are answered within one business day.',
-    quoteReplyPromise: 'Expect a call or text within one business day to set up a free walk-through of the yard.',
+    simulatedDelayMs: 1300,
+    minMessageLength: 10,
+    referencePrefix: 'NKJ',
+    replyPromise: 'Every message gets a reply within one business day.',
+    quoteReplyPromise: 'Expect a call or text within one business day to arrange a free look at the yard.',
   },
 
   deploy: {
@@ -129,16 +132,16 @@ export const site = {
 
 /** Service slugs, shared with src/data/services.js and the sitemap. */
 export const serviceSlugs = [
-  'mowing-edging',
-  'hedges-shrubs',
-  'seasonal-cleanups',
+  'mowing-trimming',
+  'leaf-cleanups',
   'aeration-overseeding',
-  'beds-mulch',
-  'sod-lawn-repair',
+  'shrub-shaping',
+  'mulch-beds',
+  'dethatching-patch-repair',
 ];
 
-/** Journal post slugs, shared with src/data/posts.js and the sitemap. */
-export const postSlugs = ['mowing-height-one-third-rule', 'september-aeration-overseeding'];
+/** Almanac post slugs, shared with src/data/posts.js and the sitemap. */
+export const postSlugs = ['putting-the-lawn-to-bed-before-snow', 'how-deep-should-mulch-go'];
 
 /** Every public route, used by the sitemap generator in vite.config.js. */
 export const routes = [

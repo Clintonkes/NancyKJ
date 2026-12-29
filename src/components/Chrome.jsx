@@ -26,8 +26,8 @@ export function MobileCallButton() {
   return (
     <a
       href={site.phoneHref}
-      className="btn-primary fixed bottom-4 left-4 z-40 !min-h-[54px] shadow-[0_16px_30px_-14px_rgba(28,27,23,0.9)] md:hidden"
-      aria-label={`Call Tindal at ${site.phoneDisplay}`}
+      className="btn-primary fixed bottom-4 left-4 z-40 !min-h-[54px] shadow-[0_16px_30px_-14px_rgba(20,49,58,0.9)] md:hidden"
+      aria-label={`Call NancyKJ at ${site.phoneDisplay}`}
     >
       <Phone aria-hidden="true" /> Call now
     </a>
@@ -52,34 +52,33 @@ export function BackToTop() {
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
       aria-hidden={!show}
-      className={`btn-dark fixed bottom-4 right-4 z-40 !h-[54px] !min-h-0 !w-[54px] !p-0 shadow-lg md:bottom-8 md:right-8 ${
+      className={`fixed bottom-4 right-4 z-40 grid h-[54px] w-[54px] place-items-center rounded-full bg-bay text-dandelion shadow-lg transition duration-300 hover:bg-clover md:bottom-8 md:right-8 ${
         show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
-      <ArrowUp aria-hidden="true" />
+      <ArrowUp className="h-5 w-5" aria-hidden="true" />
     </button>
   );
 }
 
 /** Cookie notice. The site sets no tracking cookies; this records the visitor's choice on this device only. */
 export function CookieBanner() {
-  const [choice, setChoice] = useStoredState('tindal-cookies-v1', null);
+  const [choice, setChoice] = useStoredState('nkj-cookies-v1', null);
   if (choice) return null;
   return (
     <section
       aria-label="Cookie notice"
-      className="chamfer fixed bottom-24 left-3 right-3 z-50 max-w-[26rem] animate-rise border-l-4 border-fern p-5 text-loam shadow-[0_24px_60px_-24px_rgba(28,27,23,0.7)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
-      style={{ '--c': '#F7F8F3', '--cut': '18px' }}
+      className="fixed bottom-24 left-3 right-3 z-50 max-w-[25rem] animate-rise rounded-[18px] border-2 border-bay bg-cream p-5 text-bay shadow-[0_24px_60px_-24px_rgba(20,49,58,0.7)] sm:bottom-6 sm:left-6 sm:right-auto md:bottom-8 md:left-8"
     >
-      <p className="font-display text-[1.1rem] font-bold">A quick word on cookies</p>
-      <p className="mt-1.5 text-[0.95rem]">
-        This site keeps only small settings on your device, like whether you closed this notice. No advertising trackers.
+      <p className="eyebrow text-clay">Cookies</p>
+      <p className="mt-2 text-[0.96rem]">
+        This site only remembers small settings on your device, like closing this note or the banner up top. No ad trackers, no analytics.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setChoice('accepted')} className="btn-dark !min-h-[44px] !px-5 !py-2 !text-[0.95rem]">
-          Accept
+        <button type="button" onClick={() => setChoice('accepted')} className="btn-bay !min-h-[44px] !px-5 !py-2 !text-[0.95rem]">
+          Sounds good
         </button>
-        <button type="button" onClick={() => setChoice('essential')} className="min-h-[44px] border-b-2 border-loam px-1 text-[0.95rem] font-semibold hover:border-fern hover:text-fern">
+        <button type="button" onClick={() => setChoice('essential')} className="min-h-[44px] rounded-full px-3 text-[0.95rem] font-bold underline decoration-2 underline-offset-4 hover:bg-meadow">
           Essential only
         </button>
       </div>

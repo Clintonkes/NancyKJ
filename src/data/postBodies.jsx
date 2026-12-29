@@ -1,191 +1,152 @@
 import { Link } from 'react-router-dom';
-import { Callout, HeightTable } from '@/components/PostParts';
+import { Callout, FallChecklist, MulchCalculator } from '@/components/PostParts';
 
-/* Journal article bodies, keyed by slug. Rendered inside .prose-tindal. */
+/* Almanac article bodies, keyed by slug. Rendered inside .prose-nkj. */
 
 export const postBodies = {
-  'mowing-height-one-third-rule': () => (
+  'putting-the-lawn-to-bed-before-snow': () => (
     <>
       <p>
-        Every July the same thing happens on blocks across southeast Queens: lawns that looked thick in May turn straw-colored, crabgrass shows up
-        in the thin spots, and the sprinkler starts running every evening. Most of that damage starts months earlier, with a mower set too low.
+        In Sandusky the lawn usually stops growing sometime in November, and the first lasting snow isn’t far behind. Whatever is on the grass when
+        that snow lands stays there, pressed flat and damp, until March. That’s why the last few weeks of fall matter more than any other stretch of
+        the year.
+      </p>
+      <p>Here’s what to get done before the ground freezes, in the order it should happen.</p>
+
+      <h2>1. Keep mowing until the grass stops</h2>
+      <p>
+        Cool-season grass keeps growing well into fall, often until the soil drops into the low 40s. Stopping in September because the leaves have
+        started is the most common mistake we see. Long grass going into winter flops over, mats under the snow and becomes a home for disease.
       </p>
       <p>
-        The fix costs nothing. Raise the deck, mow a little more often, and follow one rule that turf scientists have repeated for decades.
+        Through October, keep cutting at your summer height. Then lower the deck about half an inch at a time over the last few cuts, finishing
+        around <strong>2½ inches</strong>. Don’t scalp it: very short grass has less stored energy for spring, and bare soil invites weeds.
       </p>
 
-      <h2>The one-third rule</h2>
+      <h2>2. Get the leaves off, twice</h2>
       <p>
-        <strong>Never cut off more than one third of the grass blade in a single mowing.</strong> If you want the lawn to sit at three inches, mow
-        it when it reaches four and a half, not six.
+        A light scatter of leaves can be shredded into the lawn with a mulching mower; the pieces fall between the blades and break down over
+        winter. But once you can’t see the grass through them, they need to come off.
       </p>
       <p>
-        Grass makes its food in the leaf. Take off too much at once and the plant has to pull stored energy out of its roots to regrow, so the
-        roots get shallower. Shallow roots dry out faster, which is exactly why a scalped lawn browns first in a heat wave.
+        One big cleanup after every leaf is down sounds efficient, but by then the first leaves have been sitting wet on the lawn for weeks. Two
+        passes work better: one when roughly half the trees are bare, and a final one with the last mow.
       </p>
-      <Callout title="The quick math">
-        <p>Target height × 1.5 = the height at which it is time to mow.</p>
-        <p>Keep it at 3 in → mow at 4½ in. Keep it at 3½ in → mow at about 5¼ in.</p>
+
+      <Callout title="What snow mold looks like">
+        <p>
+          In early spring, look for roughly circular patches of matted, straw-colored grass, sometimes with a grey or pinkish crust at the edges.
+          That’s snow mold, a fungus that thrives under long-lasting snow on top of long grass or leaves.
+        </p>
+        <p>
+          Most lawns recover once you lightly rake the patches to lift the matted blades and let them dry. Prevention is simpler: short-ish grass
+          and no leaves going into winter.
+        </p>
       </Callout>
 
-      <h2>Why higher is better here</h2>
+      <FallChecklist />
+
+      <h2>3. Think about where the snow will go</h2>
       <p>
-        Lawns in Queens are almost all cool-season grasses: tall fescue, Kentucky bluegrass, perennial ryegrass, and fine fescues in the shady spots.
-        They grow hard in spring and fall and struggle through the hottest weeks of summer. Taller grass helps them through it in three ways:
+        Lake-effect snow means shoveling, and shoveling means piles. A pile that sits on the same patch of lawn until April compacts the soil and
+        keeps that spot cold and wet long after the rest has greened up.
       </p>
       <ul>
         <li>
-          <strong>Deeper roots.</strong> Leaf height and root depth track each other. A deeper root zone reaches moisture that a short lawn cannot.
+          <strong>Choose a pile spot now</strong>, ideally on a bed or the least-used corner of the lawn, not the front strip.
         </li>
         <li>
-          <strong>Shaded soil.</strong> A taller canopy keeps the soil surface cooler and slows evaporation.
+          <strong>Stake the edges</strong> of the driveway and walk so plows and snow blowers don’t peel up the turf along them.
         </li>
         <li>
-          <strong>Fewer weeds.</strong> Crabgrass seed needs light on the soil to germinate. A dense, tall lawn simply blocks it.
+          <strong>Watch the salt.</strong> Rock salt thrown onto the grass beside drives and walks burns it. Shovel before you salt, use as little
+          as works, and keep it on the pavement.
         </li>
       </ul>
-      <HeightTable />
+
+      <h2>4. Clear the lawn of everything else</h2>
       <p>
-        If you do not know what your lawn is, three inches is a safe middle for almost any Queens yard, nudged up to three and a half or four
-        inches from late June through August.
+        Furniture, toys, hoses, the kiddie pool, a forgotten tarp: anything left on the grass over winter leaves a dead, yellow rectangle in spring.
+        Store it, and drain and coil hoses while you’re at it.
       </p>
 
-      <h2>Sharp blades matter as much as height</h2>
+      <h2>5. What can wait until spring</h2>
       <p>
-        Look closely at the tips of the grass a day after mowing. Clean, square tips mean a sharp blade. Ragged, shredded tips that turn white or
-        tan mean the mower is tearing the grass instead of cutting it. Torn tips lose more water and give disease an easy way in. A blade that is
-        sharpened a few times a season makes the whole lawn look greener from the sidewalk.
+        Seeding, dethatching and heavy raking all belong to warmer soil. If you missed the September window for{' '}
+        <Link to="/services/aeration-overseeding">aeration and overseeding</Link>, mark it for late summer next year rather than forcing it in
+        November: seed that sprouts just before a freeze rarely survives.
       </p>
-
-      <h2>Leave the clippings</h2>
       <p>
-        When you follow the one-third rule, the clippings are short enough to fall down between the blades and break down within days. They return
-        nitrogen to the soil, and they do not cause thatch: thatch is built from roots and stems, not leaf clippings. Bag clippings only when the
-        grass got away from you and they would sit in clumps on top of the lawn.
-      </p>
-
-      <h2>Got behind? Come down in stages</h2>
-      <p>
-        After a vacation or a rainy stretch, the temptation is to cut the lawn straight back to where it was. Instead, take a third off, wait a few
-        days, and take another third. It looks a little shaggy for a week; it saves the lawn from a scalp that can take a month to recover.
-      </p>
-
-      <h2>The exception: the last mow of the year</h2>
-      <p>
-        In late fall, once growth has slowed, the final cut can drop to around two and a half inches. Shorter grass going into winter is less likely
-        to mat down under leaves and snow, which helps prevent snow mold in spring.
-      </p>
-
-      <Callout title="Mowing checklist">
-        <p>☐ Deck set to about 3 in (3½ – 4 in in midsummer)</p>
-        <p>☐ Mow when the grass is half again as tall as your target</p>
-        <p>☐ Blade sharpened at least two or three times a season</p>
-        <p>☐ Clippings left on the lawn unless they clump</p>
-        <p>☐ Change mowing direction each time</p>
-        <p>☐ Skip the soaking-wet days</p>
-      </Callout>
-      <p>
-        That is exactly how we mow on our weekly routes. If you would rather hand it off, see{' '}
-        <Link to="/services/mowing-edging">mowing &amp; edging</Link> or <Link to="/quote">get a quote</Link>.
+        Want the last mows and both leaf passes handled? A <Link to="/services/leaf-cleanups">fall cleanup</Link> covers all of it, timed to your
+        trees.
       </p>
     </>
   ),
 
-  'september-aeration-overseeding': () => (
+  'how-deep-should-mulch-go': () => (
     <>
       <p>
-        If your lawn came out of summer thin, patchy or worn down to dirt where the kids and the dog run, the next six weeks matter more than the
-        rest of the year combined. In the New York area, late August through September is the best time to aerate and overseed a cool-season lawn,
-        and it is not close.
+        Every spring, beds around Sandusky get another fresh layer of mulch on top of last year’s, and the year’s before that. It looks great for a
+        month. But after a few seasons, the beds are sitting under six or eight inches of bark, and the shrubs in them start to struggle.
+      </p>
+      <p>Mulch is one of the best things you can do for a bed. It’s also very easy to overdo.</p>
+
+      <h2>The number: 2 to 3 inches, total</h2>
+      <p>
+        That’s the total depth, including whatever is already there. A layer in this range holds moisture in the soil, evens out temperature
+        swings and blocks enough light to slow most weed seeds, while still letting water and air through to the roots.
+      </p>
+      <p>
+        Before adding anything, push a finger or a trowel into the bed and see how much is already down. If there are two inches of decent mulch,
+        you may only need to loosen it and add a thin top-dressing for color.
       </p>
 
-      <h2>Why fall beats spring</h2>
+      <h2>Why more mulch hurts</h2>
       <ul>
         <li>
-          <strong>The soil is still warm.</strong> Seed germinates faster in warm soil, and in September the ground holds summer heat long after the
-          air has cooled.
+          <strong>Roots get smothered.</strong> Thick, matted mulch sheds rain and slows air exchange. Roots creep up into the mulch looking for
+          oxygen, and those shallow roots dry out fast in a hot August.
         </li>
         <li>
-          <strong>The air is cooling.</strong> Seedlings are not fighting July heat the moment they sprout.
+          <strong>Bark rots.</strong> Mulch piled against trunks and stems holds moisture against the bark, which invites rot, disease and
+          gnawing rodents over winter.
         </li>
         <li>
-          <strong>Less competition.</strong> Crabgrass and other summer annuals are finishing their life cycle and die off with the first frost,
-          leaving room for new grass.
-        </li>
-        <li>
-          <strong>Time to root.</strong> Seed down by mid to late September has roughly two months to establish before the ground freezes, and
-          another cool spring after that to thicken up before summer.
+          <strong>It can get sour and hot.</strong> Very deep piles of fresh wood mulch can heat up and turn anaerobic in the middle, with a sharp,
+          sour smell.
         </li>
       </ul>
-      <p>
-        Spring seeding works, but new grass has only a few months before its first summer, and spring crabgrass preventers can stop grass seed from
-        germinating too.
-      </p>
 
-      <h2>Why aerate first</h2>
-      <p>
-        Queens yards take a beating: foot traffic, kids, dogs, parked trash cans, and soil that was often compacted during construction. Compacted
-        soil keeps air, water and roots out. A core aerator pulls finger-sized plugs of soil out of the ground every few inches, which relieves the
-        compaction and gives each seed a pocket of loose soil to fall into.
-      </p>
-      <p>
-        <strong>Core aeration, not spike aeration.</strong> Spikes push holes into the soil and can pack the sides tighter. Coring removes soil,
-        which is what actually relieves compaction.
-      </p>
-
-      <h2>The steps</h2>
-      <ol>
-        <li>
-          <strong>Mow lower than usual</strong>, to around two inches, and bag the clippings this once, so seed can reach the soil.
-        </li>
-        <li>
-          <strong>Aerate when the soil is moist</strong>, not soaked and not bone dry. A day after a good rain or a deep watering is ideal. Make two
-          passes on heavily compacted areas.
-        </li>
-        <li>
-          <strong>Overseed</strong> with a cool-season mix suited to the spot: mostly tall fescue for sunny yards, fine fescues for shade under street
-          trees. Spread half the seed in one direction and half at right angles.
-        </li>
-        <li>
-          <strong>Leave the plugs.</strong> They crumble back into the lawn in a week or two and act as a light top-dressing for the seed.
-        </li>
-        <li>
-          <strong>Water lightly and often.</strong> The top inch of soil needs to stay moist until the seed germinates. That usually means short
-          waterings once or twice a day for the first two to three weeks, then fewer, deeper waterings as the grass fills in.
-        </li>
-        <li>
-          <strong>Hold the first mow</strong> until the new grass reaches three and a half to four inches, and use a sharp blade so seedlings are cut,
-          not pulled.
-        </li>
-      </ol>
-
-      <Callout title="A note on fertilizer in New York">
+      <Callout title="Spot the mulch volcano">
         <p>
-          New York’s nutrient runoff law limits lawn fertilizer that contains phosphorus. It is allowed when you are establishing a new lawn or when
-          a soil test shows the soil needs it. No lawn fertilizer may be applied between December 1 and April 1, and any that lands on a sidewalk
-          or driveway should be swept back up, not hosed into the street.
+          If a tree looks like it’s growing out of a cone of mulch, with no visible flare where the trunk widens at the base, that’s a mulch
+          volcano. Pull the mulch back until you can see the flare, and keep a gap of about three inches between the mulch and the bark. Think donut,
+          not volcano.
         </p>
-        <p>If you are not sure what your soil needs, a soil test is inexpensive and takes the guesswork out.</p>
       </Callout>
 
-      <h2>What to expect</h2>
+      <h2>When to mulch</h2>
       <p>
-        Perennial ryegrass is usually up in about a week, tall fescue in one to two weeks, and Kentucky bluegrass can take three weeks or more. The
-        lawn will look patchy and uneven for a while, which is normal. By late October, the new grass should be blending in, and the real payoff
-        shows the following May.
+        Mid-spring is ideal here, once the soil has warmed a bit and you’ve cleared out the winter debris and early weeds. Mulching cold, wet soil
+        in March keeps it cold longer. A light top-up in early fall is fine if spring’s layer has thinned.
       </p>
 
-      <h2>Mistakes that waste the seed</h2>
-      <ul>
-        <li>Letting the soil dry out for a day during germination. Seedlings that dry out do not come back.</li>
-        <li>Seeding too late. Grass that sprouts in late October often does not survive its first winter.</li>
-        <li>Raking leaves hard over new grass. Use a light touch or a blower on low.</li>
-        <li>Using a crabgrass preventer at the same time. It stops grass seed as well as weeds.</li>
-      </ul>
-
+      <h2>Which mulch?</h2>
       <p>
-        We run aeration and overseeding through September each year. See <Link to="/services/aeration-overseeding">aeration &amp; overseeding</Link>{' '}
-        or <Link to="/quote">request a quote</Link> to get on the schedule.
+        <strong>Shredded hardwood</strong> knits together and stays put on slopes, which matters in wind off the lake. <strong>Pine bark
+        nuggets</strong> last longer but float away in heavy rain. <strong>Dyed mulches</strong> hold their color through the season; the dye itself
+        does nothing for the plants. Whatever you choose, the depth rule is the same.
+      </p>
+
+      <h2>How much to buy</h2>
+      <p>
+        Mulch is sold by the cubic yard in bulk, or in two-cubic-foot bags. Multiply the bed’s length and width in feet by the depth you’re adding in
+        inches, then divide by 324 for cubic yards. Or use this:
+      </p>
+      <MulchCalculator />
+      <p>
+        Prefer not to haul it? <Link to="/services/mulch-beds">Mulch and bed care</Link> includes weeding, a fresh spade-cut edge, and mulch measured
+        to depth, never piled on.
       </p>
     </>
   ),

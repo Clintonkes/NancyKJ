@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { site } from '@/config/site';
 import { useOpenNow } from '@/lib/hooks';
 import Logo from './Logo';
+import { Spray } from './ui';
 
 export default function Footer() {
   const { open } = useOpenNow(site.hours, site.timeZone);
@@ -12,27 +13,63 @@ export default function Footer() {
       <h2 id="footer-title" className="sr-only">
         Site footer
       </h2>
-      <div className="stripes h-3" aria-hidden="true" />
+      <Spray className="pointer-events-none absolute -bottom-24 -right-24 h-[26rem] w-[26rem] -scale-x-100 opacity-[0.07]" color="#FBF5E4" arcs={7} />
 
-      <div className="frame grid gap-12 pt-16 lg:grid-cols-[1.2fr_2fr]">
+      {/* Contact stub: a torn-off ticket with the three ways to reach NancyKJ. */}
+      <div className="frame relative pt-16">
+        <address className="ticket grid overflow-hidden rounded-[22px] bg-butter not-italic text-bay md:grid-cols-3" style={{ '--notch': '16px' }}>
+          <a href={site.phoneHref} className="group flex items-center gap-4 border-b border-dashed border-line p-6 md:border-b-0 md:border-r md:p-8">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-dandelion">
+              <Phone className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-[0.78rem] font-bold uppercase tracking-tag text-clay">Call or text</span>
+              <span className="font-display text-[1.35rem] group-hover:text-clover">{site.phoneDisplay}</span>
+            </span>
+          </a>
+          <a href={site.emailHref} className="group flex items-center gap-4 border-b border-dashed border-line p-6 md:border-b-0 md:border-r md:p-8">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-meadow">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[0.78rem] font-bold uppercase tracking-tag text-clay">Email</span>
+              <span className="block break-all font-semibold group-hover:text-clover">{site.email}</span>
+            </span>
+          </a>
+          <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-4 p-6 md:p-8">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush">
+              <MapPin className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <span>
+              <span className="block text-[0.78rem] font-bold uppercase tracking-tag text-clay">Based at</span>
+              <span className="font-semibold group-hover:text-clover">
+                {a.street}, {a.city}, {a.region} {a.postal}
+              </span>
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </span>
+          </a>
+        </address>
+      </div>
+
+      <div className="frame relative grid gap-12 pt-16 lg:grid-cols-[1.15fr_2fr]">
         <div>
           <Link to="/" aria-label={`${site.name}, home`} className="inline-block">
             <Logo tone="light" />
           </Link>
-          <p className="mt-6 max-w-sm text-haze">{site.promise}</p>
+          <p className="mt-6 max-w-sm text-mist">{site.promise}</p>
           <Link to="/quote" className="btn-primary mt-8">
-            Get a free quote <ArrowRight className="arrow" aria-hidden="true" />
+            Plan my lawn <ArrowRight className="arrow" aria-hidden="true" />
           </Link>
         </div>
 
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
           {site.footerNav.map((col) => (
-            <nav key={col.heading} aria-label={col.heading}>
-              <h3 className="eyebrow text-haze">{col.heading}</h3>
+            <nav key={col.heading} aria-label={`Footer: ${col.heading}`}>
+              <h3 className="eyebrow text-mist">{col.heading}</h3>
               <ul className="mt-5 space-y-1">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link to={l.href} className="inline-flex min-h-[40px] items-center text-fog hover:text-sprout">
+                    <Link to={l.href} className="inline-flex min-h-[40px] items-center text-butter hover:text-dandelion">
                       {l.label}
                     </Link>
                   </li>
@@ -42,15 +79,15 @@ export default function Footer() {
           ))}
 
           <div>
-            <h3 className="eyebrow text-haze">Hours</h3>
-            <p className="mt-5 flex items-center gap-2 text-[0.92rem] font-semibold">
-              <span className={`h-2.5 w-2.5 ${open ? 'bg-sprout' : 'bg-haze/60'}`} aria-hidden="true" />
+            <h3 className="eyebrow text-mist">Hours</h3>
+            <p className="mt-5 flex items-center gap-2 text-[0.92rem] font-bold">
+              <span className={`h-2.5 w-2.5 rounded-full ${open ? 'bg-dandelion' : 'bg-mist/60'}`} aria-hidden="true" />
               {open ? 'Open now' : 'Closed right now'}
             </p>
             <dl className="mt-3 space-y-2 text-[0.95rem]">
               {site.hours.map((h) => (
                 <div key={h.label}>
-                  <dt className="text-haze">{h.short}</dt>
+                  <dt className="text-mist">{h.short}</dt>
                   <dd>{h.value}</dd>
                 </div>
               ))}
@@ -59,47 +96,15 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="frame mt-14">
-        <address className="grid gap-px bg-rule-dark not-italic sm:grid-cols-3">
-          <a href={site.phoneHref} className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5 sm:first:pl-0">
-            <Phone className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
-            <span>
-              <span className="block text-[0.8rem] uppercase tracking-label text-haze">Call or text</span>
-              <span className="font-display text-[1.15rem] font-semibold group-hover:text-sprout">{site.phoneDisplay}</span>
-            </span>
-          </a>
-          <a href={site.emailHref} className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5">
-            <Mail className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
-            <span className="min-w-0">
-              <span className="block text-[0.8rem] uppercase tracking-label text-haze">Email</span>
-              <span className="block break-all font-display text-[1.05rem] font-semibold group-hover:text-sprout">{site.email}</span>
-            </span>
-          </a>
-          <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 bg-loam py-5 pr-4 sm:px-5">
-            <MapPin className="h-5 w-5 shrink-0 text-sprout" aria-hidden="true" />
-            <span>
-              <span className="block text-[0.8rem] uppercase tracking-label text-haze">Based in</span>
-              <span className="font-display text-[1.05rem] font-semibold group-hover:text-sprout">
-                {a.street}, {a.city}, {a.region} {a.postal}
-              </span>
-              <span className="sr-only"> (opens Google Maps in a new tab)</span>
-            </span>
-          </a>
-        </address>
-      </div>
-
-      <div className="frame mt-10">
-        <p
-          aria-hidden="true"
-          className="select-none font-display text-[clamp(4rem,17vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-fog/[0.06]"
-        >
-          Tindal
-        </p>
-        <div className="mt-6 flex flex-col justify-between gap-2 border-t border-rule-dark pt-6 text-[0.88rem] text-haze sm:flex-row">
+      <div className="frame relative mt-14">
+        <div className="text-mist" aria-hidden="true">
+          <div className="perf" />
+        </div>
+        <div className="mt-6 flex flex-col justify-between gap-2 text-[0.88rem] text-mist sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.legalName}. Lawn care in {a.city}, {a.borough}.
+            © {new Date().getFullYear()} {site.legalName}. Lawn care in {a.city}, Ohio.
           </p>
-          <p>Mowing · Edging · Hedges · Cleanups · Beds · Lawn repair</p>
+          <p>Mowing · Cleanups · Aeration · Shrubs · Beds · Lawn repair</p>
         </div>
       </div>
     </footer>

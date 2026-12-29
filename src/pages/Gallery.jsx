@@ -1,98 +1,91 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Expand } from 'lucide-react';
 import Seo from '@/components/Seo';
 import Img from '@/components/Img';
 import Lightbox from '@/components/Lightbox';
-import { Crumbs, CtaBand, Reveal } from '@/components/ui';
+import { CtaBand, PageHead } from '@/components/ui';
 import { gallery, galleryCategories } from '@/data/content';
 
 export default function Gallery() {
-  const [filter, setFilter] = useState('All');
+  const [cat, setCat] = useState('All');
   const [index, setIndex] = useState(null);
-  const items = useMemo(() => (filter === 'All' ? gallery : gallery.filter((g) => g.category === filter)), [filter]);
+  const items = useMemo(() => (cat === 'All' ? gallery : gallery.filter((g) => g.category === cat)), [cat]);
+  const close = useCallback(() => setIndex(null), []);
   const count = (c) => (c === 'All' ? gallery.length : gallery.filter((g) => g.category === c).length);
 
   return (
     <>
       <Seo
         title="Gallery"
-        description="Lawn care photos: mowing and edging, hedges, fresh mulch beds, fall cleanups, new sod and finished yards. The finish Tindal Holdings works to across southeast Queens."
+        description="The lawn care standard NancyKJ works to in Sandusky, Ohio: mowing heights and stripes, shaped shrubs, mulch depth, leaf cleanups and lawn repair."
+      />
+      <PageHead
+        tone="dark"
+        crumbs={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]}
+        eyebrow="Gallery"
+        title="The finish we aim for."
+        intro="Mowing, beds, cleanups and repair. Each photo carries a note on the standard it shows. Filter by job, then open any photo to see it full size."
       />
 
-      <section aria-labelledby="gallery-title" className="pb-10 pt-[132px] md:pt-[168px]">
+      <section aria-label="Photo gallery" className="py-12 md:py-16">
         <div className="frame">
-          <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Gallery' }]} />
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-8">
-            <h1 id="gallery-title" className="max-w-4xl text-poster">
-              Cut lines, clean beds, <span className="text-fern">finished yards.</span>
-            </h1>
-            <p className="max-w-xs text-muted">The look we work toward on every visit: mowing, edges, hedges, beds, cleanups and lawn repair.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Sticky filter bar. */}
-      <div className="sticky top-[86px] z-30 border-y border-rule bg-fog/95 backdrop-blur">
-        <div className="frame">
-          <div role="group" aria-label="Filter photos by type of work" className="no-scrollbar flex gap-1 overflow-x-auto py-3">
-            {galleryCategories.map((c) => {
-              const on = c === filter;
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFilter(c)}
-                  className={`chamfer inline-flex min-h-[44px] shrink-0 items-center gap-2 px-4 text-[0.95rem] font-semibold transition-colors ${
-                    on ? 'text-fog' : 'text-loam hover:text-fern'
-                  }`}
-                  style={{ '--c': on ? '#1C1B17' : 'transparent', '--cut': '8px' }}
-                >
-                  {c}
-                  <span className={`num text-[0.78rem] ${on ? 'text-sprout' : 'text-muted'}`}>{count(c)}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      <section aria-label={`${filter === 'All' ? 'All' : filter} photos`} className="py-12 md:py-16">
-        <p className="sr-only" aria-live="polite">
-          Showing {items.length} photos
-        </p>
-        <div className="frame">
-          <ul className="grid auto-rows-[14rem] grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:auto-rows-[16rem] lg:grid-cols-4">
-            {items.map((g, i) => (
-              <Reveal
-                as="li"
-                key={g.src}
-                delay={(i % 4) * 60}
-                className={`${g.shape === 'wide' ? 'sm:col-span-2' : ''} ${g.shape === 'tall' ? 'row-span-2' : ''}`}
+          <div role="group" aria-label="Filter photos by job" className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+            {galleryCategories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-pressed={cat === c}
+                onClick={() => setCat(c)}
+                className={`inline-flex min-h-[46px] shrink-0 items-center gap-2 rounded-full border-2 px-5 font-bold transition-colors ${
+                  cat === c ? 'border-bay bg-bay text-butter' : 'border-line bg-cream hover:border-bay'
+                }`}
               >
+                {c}
+                <span className={`num rounded-full px-2 text-[0.8rem] ${cat === c ? 'bg-dandelion text-bay' : 'bg-meadow'}`}>{count(c)}</span>
+              </button>
+            ))}
+          </div>
+          <p className="sr-only" aria-live="polite">
+            Showing {items.length} photos{cat === 'All' ? '' : ` in ${cat}`}.
+          </p>
+
+          <ul className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
+            {items.map((g, i) => (
+              <li key={g.src} className="mb-5 break-inside-avoid animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
                 <button
                   type="button"
                   onClick={() => setIndex(i)}
-                  className="group relative block h-full w-full overflow-hidden text-left"
+                  className="ticket-v group block w-full overflow-hidden rounded-[22px] bg-cream text-left"
+                  style={{ '--notch': '11px' }}
                   aria-label={`Open photo: ${g.title}`}
                 >
-                  <Img src={g.src} alt={g.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="clip-cut h-full w-full transition-transform duration-700 group-hover:scale-[1.05]" />
-                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-loam/85 via-loam/30 to-transparent p-4 pt-14 text-fog">
-                    <span>
-                      <span className="block text-[0.75rem] font-semibold uppercase tracking-label text-haze">{g.category}</span>
-                      <span className="block font-display text-[1.1rem] font-bold">{g.title}</span>
+                  <span className="relative block overflow-hidden">
+                    <Img
+                      src={g.src}
+                      alt={g.alt}
+                      sizes="(min-width:1024px) 30vw, (min-width:640px) 48vw, 100vw"
+                      className={`w-full transition-transform duration-500 group-hover:scale-[1.04] ${
+                        g.shape === 'tall' ? 'aspect-[3/4]' : g.shape === 'wide' ? 'aspect-[4/3]' : 'aspect-square'
+                      }`}
+                    />
+                    <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-butter/90 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Expand className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <Expand className="h-5 w-5 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                  </span>
+                  <span className="block p-5">
+                    <span className="stamp bg-meadow text-clover">{g.category}</span>
+                    <span className="mt-3 block font-display text-[1.25rem] leading-tight">{g.title}</span>
+                    <span className="mt-1.5 block text-[0.96rem] text-muted">{g.caption}</span>
                   </span>
                 </button>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <Lightbox items={items} index={index} onClose={() => setIndex(null)} onIndex={setIndex} />
-      <CtaBand variant="loam" title="Want your yard to look like this?" text="Start with a free walk-through and a written quote." />
+      <Lightbox items={items} index={index} onClose={close} onIndex={setIndex} />
+      <CtaBand variant="bay" title="Want your yard held to the same standard?" />
     </>
   );
 }

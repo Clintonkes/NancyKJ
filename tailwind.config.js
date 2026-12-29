@@ -10,39 +10,46 @@ export default {
       colors: {
         ...site.colors,
         // Tints derived from the five brand colours. Every text pairing used passes WCAG AA.
-        paper: '#F7F8F3', // cards on fog
-        rule: '#CBCFC0', // hairlines on fog and paper
-        muted: '#565A4F', // secondary text on fog and paper
-        'loam-2': '#2A2822', // raised surfaces on loam
-        'rule-dark': '#3E3B33', // hairlines on loam
-        haze: '#B9BCB0', // secondary text on loam and fern
-        'fern-deep': '#1A372C', // fern hover
-        sprout: '#9FD3A8', // light fern tint: accent text and marks on loam and fern
-        alert: '#B3261E', // errors on light
-        'alert-soft': '#FF9B85', // errors on dark
+        cream: '#FFFBF1', // cards on butter
+        line: '#E2D6B8', // hairlines on butter and cream
+        muted: '#57564A', // secondary text on butter and cream
+        'bay-2': '#1C3E48', // raised surfaces on bay
+        'line-dark': '#2F5563', // hairlines on bay
+        mist: '#B7CBCC', // secondary text on bay
+        'dandelion-deep': '#E0A10A', // dandelion hover
+        meadow: '#DCE7CF', // pale clover panels
+        blush: '#F4E0CF', // pale clay panels
+        alert: '#B42318', // errors on light
+        'alert-soft': '#FFA28F', // errors on dark
       },
       fontFamily: {
-        display: [`"${site.fonts.display}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: [`"${site.fonts.display}"`, 'Georgia', 'ui-serif', 'serif'],
         sans: [`"${site.fonts.body}"`, 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      maxWidth: { frame: '82rem', prose: '40rem' },
-      letterSpacing: { label: '0.14em' },
+      maxWidth: { frame: '84rem', prose: '41rem' },
+      letterSpacing: { tag: '0.16em' },
       fontSize: {
-        poster: ['clamp(2.75rem, 7.2vw, 7rem)', { lineHeight: '0.92', letterSpacing: '-0.04em' }],
-        headline: ['clamp(2.25rem, 4.8vw, 4.5rem)', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
-        title: ['clamp(1.85rem, 3.2vw, 3rem)', { lineHeight: '1.04', letterSpacing: '-0.03em' }],
+        poster: ['clamp(2.7rem, 6.6vw, 6.4rem)', { lineHeight: '0.98', letterSpacing: '-0.025em' }],
+        headline: ['clamp(2.15rem, 4.4vw, 4.1rem)', { lineHeight: '1.02', letterSpacing: '-0.02em' }],
+        title: ['clamp(1.75rem, 3vw, 2.75rem)', { lineHeight: '1.08', letterSpacing: '-0.015em' }],
       },
+      borderRadius: { tag: '14px' },
       keyframes: {
-        rise: { from: { opacity: '0', transform: 'translateY(18px)' }, to: { opacity: '1', transform: 'none' } },
+        rise: { from: { opacity: '0', transform: 'translateY(16px)' }, to: { opacity: '1', transform: 'none' } },
         fade: { from: { opacity: '0' }, to: { opacity: '1' } },
-        wipe: { '0%': { transform: 'translateX(-101%)' }, '45%,55%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(101%)' } },
-        ribbon: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        spray: {
+          '0%': { transform: 'scale(0)', opacity: '0.95' },
+          '70%': { opacity: '0.7' },
+          '100%': { transform: 'scale(1)', opacity: '0' },
+        },
+        drift: { '0%,100%': { transform: 'translateY(0) rotate(var(--r,0deg))' }, '50%': { transform: 'translateY(-8px) rotate(var(--r,0deg))' } },
+        pulse3: { '0%,100%': { opacity: '0.25' }, '50%': { opacity: '1' } },
       },
       animation: {
-        rise: 'rise 0.7s cubic-bezier(0.2,0.8,0.2,1) both',
+        rise: 'rise 0.65s cubic-bezier(0.2,0.8,0.2,1) both',
         fade: 'fade 0.25s ease-out both',
-        wipe: 'wipe 0.9s cubic-bezier(0.7,0,0.3,1) both',
-        ribbon: 'ribbon 45s linear infinite',
+        spray: 'spray 0.95s cubic-bezier(0.2,0.7,0.3,1) both',
+        drift: 'drift 7s ease-in-out infinite',
       },
     },
   },

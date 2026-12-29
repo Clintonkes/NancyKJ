@@ -28,23 +28,23 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
       role="dialog"
       aria-modal="true"
       aria-label={`Photo ${index + 1} of ${items.length}: ${item.title}`}
-      className="on-dark fixed inset-0 z-[90] flex animate-fade flex-col bg-loam/[0.97]"
+      className="on-dark fixed inset-0 z-[90] flex animate-fade flex-col !bg-bay/[0.97]"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <div className="frame flex items-center justify-between py-4">
-        <p className="num text-[0.95rem] text-haze" aria-live="polite">
-          {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+        <p className="stamp bg-dandelion text-bay" aria-live="polite">
+          {index + 1} of {items.length} · {item.category}
         </p>
-        <button type="button" data-autofocus onClick={onClose} className="btn-light !min-h-[46px] !px-4" aria-label="Close photo viewer">
+        <button type="button" data-autofocus onClick={onClose} className="btn-cream !min-h-[46px] !px-4" aria-label="Close photo viewer">
           <X aria-hidden="true" /> Close
         </button>
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20" onClick={(e) => e.target === e.currentTarget && onClose()}>
-        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="clip-cut-lg max-h-full max-w-full animate-fade object-contain" />
+        <img key={item.src} src={sized(item.src, 1800)} alt={item.alt} className="max-h-full max-w-full animate-fade rounded-[20px] object-contain" />
         <button
           type="button"
           onClick={() => onIndex((index - 1 + items.length) % items.length)}
-          className="btn-light absolute left-2 top-1/2 !h-12 !min-h-0 !w-12 -translate-y-1/2 !p-0 sm:left-5"
+          className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-butter text-bay hover:bg-dandelion sm:left-5"
           aria-label="Previous photo"
         >
           <ChevronLeft aria-hidden="true" />
@@ -52,15 +52,15 @@ export default function Lightbox({ items, index, onClose, onIndex }) {
         <button
           type="button"
           onClick={() => onIndex((index + 1) % items.length)}
-          className="btn-light absolute right-2 top-1/2 !h-12 !min-h-0 !w-12 -translate-y-1/2 !p-0 sm:right-5"
+          className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-butter text-bay hover:bg-dandelion sm:right-5"
           aria-label="Next photo"
         >
           <ChevronRight aria-hidden="true" />
         </button>
       </div>
       <div className="frame py-5">
-        <p className="font-display text-[1.25rem] font-bold">{item.title}</p>
-        <p className="mt-1 max-w-2xl text-haze">{item.caption}</p>
+        <p className="font-display text-[1.35rem]">{item.title}</p>
+        <p className="mt-1 max-w-2xl text-mist">{item.caption}</p>
       </div>
     </div>
   );

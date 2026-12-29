@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { Plus } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 /**
  * Accessible accordion: each question is a button with aria-expanded that
@@ -10,7 +10,11 @@ export function AccordionItem({ q, a, defaultOpen = false, dark = false, heading
   const id = useId();
   const H = `h${headingLevel}`;
   return (
-    <div className={`border-b ${dark ? 'border-rule-dark' : 'border-rule'}`}>
+    <div
+      className={`rounded-[16px] border-2 transition-colors ${
+        dark ? (open ? 'border-dandelion bg-bay-2' : 'border-line-dark') : open ? 'border-bay bg-cream' : 'border-line bg-cream/60'
+      }`}
+    >
       <H className="font-sans">
         <button
           type="button"
@@ -18,17 +22,18 @@ export function AccordionItem({ q, a, defaultOpen = false, dark = false, heading
           aria-expanded={open}
           aria-controls={`${id}-a`}
           onClick={() => setOpen((v) => !v)}
-          className={`group flex w-full items-start justify-between gap-6 py-5 text-left font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.01em] sm:text-[1.25rem] ${
-            dark ? 'hover:text-sprout' : 'hover:text-fern'
+          className={`flex w-full items-start justify-between gap-5 rounded-[14px] px-5 py-4 text-left text-[1.08rem] font-bold leading-snug sm:px-6 sm:py-5 sm:text-[1.15rem] ${
+            dark ? 'hover:text-dandelion' : 'hover:text-clover'
           }`}
         >
           <span>{q}</span>
           <span
             aria-hidden="true"
-            className={`chamfer mt-0.5 grid h-8 w-8 shrink-0 place-items-center transition-colors text-fog`}
-            style={{ '--c': open ? '#23483A' : dark ? '#2A2822' : '#1C1B17', '--cut': '7px' }}
+            className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors ${
+              open ? 'bg-dandelion text-bay' : dark ? 'bg-bay text-butter' : 'bg-bay text-butter'
+            }`}
           >
-            <Plus className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-45' : ''}`} />
+            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
           </span>
         </button>
       </H>
@@ -37,7 +42,7 @@ export function AccordionItem({ q, a, defaultOpen = false, dark = false, heading
         role="region"
         aria-labelledby={`${id}-q`}
         hidden={!open}
-        className={`max-w-2xl pb-6 pr-12 text-[1.03rem] leading-relaxed ${dark ? 'text-haze' : 'text-muted'}`}
+        className={`max-w-2xl px-5 pb-6 text-[1.02rem] leading-relaxed sm:px-6 ${dark ? 'text-mist' : 'text-muted'}`}
       >
         {a}
       </div>
