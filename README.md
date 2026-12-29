@@ -4,7 +4,7 @@ Marketing site for **Tindal Holdings LLC**, a lawn care company at 12021 178th P
 
 Frontend only: React 18, Vite, React Router, Tailwind CSS, react-helmet-async and lucide-react. There is no backend, database or auth. GitHub Pages deploys it from `.github/workflows/frontend.yml` on every push to `main`.
 
-Repository: https://github.com/Clintonkes/Tindal
+Repository: https://github.com/Clintonkes/NancyKJ (duplicated from https://github.com/Clintonkes/Tindal)
 
 ## Design system
 
@@ -55,18 +55,8 @@ npm run preview
 
 ## Deploy
 
-The site is served at **https://tindalholdings.org** (GitHub Pages, custom domain set in the repo's Pages settings). Canonical URLs, Open Graph tags, JSON-LD and `sitemap.xml` use that domain, from `site.deploy.domain` in `src/config/site.js` and the workflow's `DOMAIN`. The repo variable `CUSTOM_DOMAIN` overrides it.
+GitHub Pages serves the site at https://clintonkes.github.io/NancyKJ/. Asset paths are relative, the router base is detected at runtime from `site.deploy.repoBase`, and `public/404.html` redirects deep links back to `index.html`. The same build also works at the root of a custom domain.
 
-DNS at the registrar (Namecheap) must point at GitHub Pages:
-
-| Type | Host | Value |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | clintonkes.github.io. |
-
-The same build also works under a `/Tindal/` path: asset paths are relative, the router base is detected at runtime, and `public/404.html` redirects deep links back to `index.html`.
+To use a custom domain: set the repo variable `CUSTOM_DOMAIN` (e.g. `example.com`), or `site.deploy.domain` in `src/config/site.js`. Add it under Settings → Pages, then point DNS at GitHub Pages: A records for `@` to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, and a CNAME for `www` to `clintonkes.github.io.`
 
 Photos are Pexels images, hot-linked from `images.pexels.com`.
