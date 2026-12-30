@@ -60,4 +60,16 @@ npm run preview
 
 ## Deploy
 
-GitHub Pages serves the site at https://clintonkes.github.io/NancyKJ/. Asset paths are relative, the router base is detected at runtime from `site.deploy.repoBase`, and `public/404.html` redirects deep links back to `index.html`. The same build also works at the root of a custom domain: set the repo variable `CUSTOM_DOMAIN` (e.g. `example.com`), or `site.deploy.domain` in `src/config/site.js`.
+The site is served at **https://nancykjllc.com** (GitHub Pages, custom domain set in the repo's Pages settings). Canonical URLs, Open Graph tags, JSON-LD, `sitemap.xml` and `robots.txt` use that domain, from `site.deploy.domain` in `src/config/site.js` and the workflow's `DOMAIN`; every deploy writes `CNAME`. The repo variable `CUSTOM_DOMAIN` overrides it.
+
+DNS at the registrar must point at GitHub Pages:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | clintonkes.github.io. |
+
+The same build also works under https://clintonkes.github.io/NancyKJ/: asset paths are relative, the router base is detected at runtime from `site.deploy.repoBase`, and `public/404.html` redirects deep links back to `index.html`.

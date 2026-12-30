@@ -123,10 +123,9 @@ export const site = {
     // of a custom domain.
     repoBase: 'NancyKJ',
     githubUrl: 'https://clintonkes.github.io/NancyKJ',
-    // Canonical origin for meta tags, Open Graph, JSON-LD and the sitemap once
-    // a custom domain exists, e.g. 'https://example.com'. Empty: the github.io
-    // URL is used. The CUSTOM_DOMAIN repo variable overrides it at build time.
-    domain: '',
+    // Canonical origin for meta tags, Open Graph, JSON-LD and the sitemap.
+    // The CUSTOM_DOMAIN repo variable overrides it at build time.
+    domain: 'https://nancykjllc.com',
   },
 };
 
